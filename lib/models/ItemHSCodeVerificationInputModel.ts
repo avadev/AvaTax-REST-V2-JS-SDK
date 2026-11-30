@@ -42,4 +42,10 @@ import { DateConverter } from "../utils/dateConverter";
      */
    @JsonProperty("hsCode", String)
    hsCode: string = undefined;
+    /**
+     * @type {boolean}
+     * @memberof ItemHSCodeVerificationInputModel
+     */
+   @JsonProperty("isExport", Boolean, true)
+   isExport?: boolean | undefined = undefined;
  }

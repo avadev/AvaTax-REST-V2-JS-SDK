@@ -162,6 +162,12 @@ This model inherits all properties from CustomerModel and adds vendor-specific f
    @JsonProperty("region", String, true)
    region?: string | undefined = undefined;
     /**
+     * @type {string}
+     * @memberof VendorModel
+     */
+   @JsonProperty("isoCode", String, true)
+   isoCode?: string | undefined = undefined;
+    /**
      * @type {boolean}
      * @memberof VendorModel
      */

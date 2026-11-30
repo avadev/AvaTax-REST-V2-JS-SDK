@@ -453,6 +453,7 @@ import { JsonConverter, JsonCustomConvert } from "json2typescript";
         CountryOfExportNotSupported = 4038,
         OperationNotAllowed = 4039,
         CustomRolePermissionRequired = 4040,
+        CannotGrantCustomRolePermission = 4041,
         UnexpectedError = -1,
 }
 

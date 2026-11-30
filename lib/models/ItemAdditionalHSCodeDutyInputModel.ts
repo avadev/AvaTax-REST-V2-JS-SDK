@@ -28,14 +28,14 @@ import { DateConverter } from "../utils/dateConverter";
      * @type {number}
      * @memberof ItemAdditionalHSCodeDutyInputModel
      */
-   @JsonProperty("itemId", Number, true)
-   itemId?: number | undefined = undefined;
+   @JsonProperty("itemId", Number)
+   itemId: number = undefined;
     /**
      * @type {number}
      * @memberof ItemAdditionalHSCodeDutyInputModel
      */
-   @JsonProperty("companyId", Number, true)
-   companyId?: number | undefined = undefined;
+   @JsonProperty("companyId", Number)
+   companyId: number = undefined;
     /**
      * @type {string}
      * @memberof ItemAdditionalHSCodeDutyInputModel

@@ -200,6 +200,24 @@ import { DateConverter } from "../utils/dateConverter";
    @JsonProperty("isLineLevelTaxbreakdown", Boolean, true)
    isLineLevelTaxbreakdown?: boolean | undefined = undefined;
     /**
+     * @type {boolean}
+     * @memberof ReportParametersModel
+     */
+   @JsonProperty("isDocParameterBag", Boolean, true)
+   isDocParameterBag?: boolean | undefined = undefined;
+    /**
+     * @type {boolean}
+     * @memberof ReportParametersModel
+     */
+   @JsonProperty("isDLParameterBag", Boolean, true)
+   isDLParameterBag?: boolean | undefined = undefined;
+    /**
+     * @type {boolean}
+     * @memberof ReportParametersModel
+     */
+   @JsonProperty("excludeExpandedDataFields", Boolean, true)
+   excludeExpandedDataFields?: boolean | undefined = undefined;
+    /**
      * @type {string}
      * @memberof ReportParametersModel
      */
@@ -235,4 +253,10 @@ import { DateConverter } from "../utils/dateConverter";
      */
    @JsonProperty("companyIds", [Number], true)
    companyIds?: number[] | undefined = undefined;
+    /**
+     * @type {boolean}
+     * @memberof ReportParametersModel
+     */
+   @JsonProperty("isOverwrite", Boolean, true)
+   isOverwrite?: boolean | undefined = undefined;
  }

@@ -14,6 +14,7 @@
  */
 
 import * as Enums from '../enums/index';
+import { DataQualityIssueModel } from "./DataQualityIssueModel";
 import { JsonObject, JsonProperty } from "json2typescript";
 import { DateConverter } from "../utils/dateConverter";
 
@@ -42,4 +43,22 @@ import { DateConverter } from "../utils/dateConverter";
      */
    @JsonProperty("taxCodeDescription", String, true)
    taxCodeDescription?: string | undefined = undefined;
+    /**
+     * @type {string}
+     * @memberof ItemTaxcodeRecommendationBaseBatchOutputModel
+     */
+   @JsonProperty("dqLabel", String, true)
+   dqLabel?: string | undefined = undefined;
+    /**
+     * @type {DataQualityIssueModel[]}
+     * @memberof ItemTaxcodeRecommendationBaseBatchOutputModel
+     */
+   @JsonProperty("dqIssues", [DataQualityIssueModel], true)
+   dqIssues?: DataQualityIssueModel[] | undefined = undefined;
+    /**
+     * @type {Date}
+     * @memberof ItemTaxcodeRecommendationBaseBatchOutputModel
+     */
+   @JsonProperty("modifiedDate", DateConverter, true)
+   modifiedDate?: Date | undefined = undefined;
  }

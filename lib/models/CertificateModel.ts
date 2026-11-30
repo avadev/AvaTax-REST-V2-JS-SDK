@@ -25,6 +25,7 @@ import { CertificateJobModel } from "./CertificateJobModel";
 import { CertificateLogModel } from "./CertificateLogModel";
 import { CertificateInvalidReasonModel } from "./CertificateInvalidReasonModel";
 import { CustomFieldModel } from "./CustomFieldModel";
+import { CertificateProductExemptionCategoryModel } from "./CertificateProductExemptionCategoryModel";
 import { JsonObject, JsonProperty } from "json2typescript";
 import { DateConverter } from "../utils/dateConverter";
 
@@ -230,6 +231,12 @@ log onto the administrative website for the product you purchased.
      */
    @JsonProperty("customFields", [CustomFieldModel], true)
    customFields?: CustomFieldModel[] | undefined = undefined;
+    /**
+     * @type {CertificateProductExemptionCategoryModel[]}
+     * @memberof CertificateModel
+     */
+   @JsonProperty("productExemptionCategories", [CertificateProductExemptionCategoryModel], true)
+   productExemptionCategories?: CertificateProductExemptionCategoryModel[] | undefined = undefined;
     /**
      * @type {number}
      * @memberof CertificateModel
