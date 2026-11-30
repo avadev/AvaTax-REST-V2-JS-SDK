@@ -19,6 +19,7 @@ import { AddressesModel } from "./AddressesModel";
 import { TransactionParameterModel } from "./TransactionParameterModel";
 import { TransactionUserDefinedFieldModel } from "./TransactionUserDefinedFieldModel";
 import { TaxOverrideModel } from "./TaxOverrideModel";
+import { TaxReconciliationModel } from "./TaxReconciliationModel";
 import { JsonObject, JsonProperty } from "json2typescript";
 import { DateConverter } from "../utils/dateConverter";
 
@@ -160,6 +161,12 @@ document.  This separation of documents allows each seller to file their taxes s
      */
    @JsonProperty("taxOverride", TaxOverrideModel, true)
    taxOverride?: TaxOverrideModel | undefined = undefined;
+    /**
+     * @type {TaxReconciliationModel}
+     * @memberof CreateMultiDocumentModel
+     */
+   @JsonProperty("taxReconciliation", TaxReconciliationModel, true)
+   taxReconciliation?: TaxReconciliationModel | undefined = undefined;
     /**
      * @type {string}
      * @memberof CreateMultiDocumentModel

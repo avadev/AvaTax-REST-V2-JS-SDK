@@ -15,6 +15,7 @@
 
 import * as Enums from '../enums/index';
 import { TransactionLineDetailUserDefinedFieldModel } from "./TransactionLineDetailUserDefinedFieldModel";
+import { GranularDutyDetailModel } from "./GranularDutyDetailModel";
 import { JsonObject, JsonProperty } from "json2typescript";
 import { DateConverter } from "../utils/dateConverter";
 
@@ -380,15 +381,57 @@ import { DateConverter } from "../utils/dateConverter";
    @JsonProperty("vatCode", String, true)
    vatCode?: string | undefined = undefined;
     /**
+     * @type {number}
+     * @memberof TransactionLineDetailModel
+     */
+   @JsonProperty("reportingLineAmount", Number, true)
+   reportingLineAmount?: number | undefined = undefined;
+    /**
+     * @type {number}
+     * @memberof TransactionLineDetailModel
+     */
+   @JsonProperty("reportingRecoverableAmount", Number, true)
+   reportingRecoverableAmount?: number | undefined = undefined;
+    /**
+     * @type {number}
+     * @memberof TransactionLineDetailModel
+     */
+   @JsonProperty("reportingNonrecoverableAmount", Number, true)
+   reportingNonrecoverableAmount?: number | undefined = undefined;
+    /**
+     * @type {number}
+     * @memberof TransactionLineDetailModel
+     */
+   @JsonProperty("exchangeRateUsed", Number, true)
+   exchangeRateUsed?: number | undefined = undefined;
+    /**
+     * @type {Date}
+     * @memberof TransactionLineDetailModel
+     */
+   @JsonProperty("exchangeRateEffDateUsed", DateConverter, true)
+   exchangeRateEffDateUsed?: Date | undefined = undefined;
+    /**
+     * @type {string}
+     * @memberof TransactionLineDetailModel
+     */
+   @JsonProperty("exchangeRateCurrencyCodeUsed", String, true)
+   exchangeRateCurrencyCodeUsed?: string | undefined = undefined;
+    /**
+     * @type {string}
+     * @memberof TransactionLineDetailModel
+     */
+   @JsonProperty("exchangeRateProvider", String, true)
+   exchangeRateProvider?: string | undefined = undefined;
+    /**
      * @type {TransactionLineDetailUserDefinedFieldModel[]}
      * @memberof TransactionLineDetailModel
      */
    @JsonProperty("userDefinedFields", [TransactionLineDetailUserDefinedFieldModel], true)
    userDefinedFields?: TransactionLineDetailUserDefinedFieldModel[] | undefined = undefined;
     /**
-     * @type {object[]}
+     * @type {GranularDutyDetailModel[]}
      * @memberof TransactionLineDetailModel
      */
-   @JsonProperty("granularDutyDetails", [Object], true)
-   granularDutyDetails?: object[] | undefined = undefined;
+   @JsonProperty("granularDutyDetails", [GranularDutyDetailModel], true)
+   granularDutyDetails?: GranularDutyDetailModel[] | undefined = undefined;
  }

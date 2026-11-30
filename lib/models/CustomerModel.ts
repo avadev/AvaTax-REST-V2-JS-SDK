@@ -147,6 +147,12 @@ import { DateConverter } from "../utils/dateConverter";
    @JsonProperty("region", String, true)
    region?: string | undefined = undefined;
     /**
+     * @type {string}
+     * @memberof CustomerModel
+     */
+   @JsonProperty("isoCode", String, true)
+   isoCode?: string | undefined = undefined;
+    /**
      * @type {boolean}
      * @memberof CustomerModel
      */

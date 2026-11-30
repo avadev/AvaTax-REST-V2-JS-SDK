@@ -56,4 +56,10 @@ This matches CustomSecurityRoleDetailedResponse from OpenAPI spec
      */
    @JsonProperty("permissions", [CustomSecurityRolePermissionDto], true)
    permissions?: CustomSecurityRolePermissionDto[] | undefined = undefined;
+    /**
+     * @type {number}
+     * @memberof CustomSecurityRoleDetailedResponseDto
+     */
+   @JsonProperty("permissionsCount", Number, true)
+   permissionsCount?: number | undefined = undefined;
  }

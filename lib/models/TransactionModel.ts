@@ -24,6 +24,7 @@ import { TransactionUserDefinedFieldModel } from "./TransactionUserDefinedFieldM
 import { AvaTaxMessage } from "./AvaTaxMessage";
 import { InvoiceMessageModel } from "./InvoiceMessageModel";
 import { CustomClearanceFeeModel } from "./CustomClearanceFeeModel";
+import { TaxReconciliationOutputModel } from "./TaxReconciliationOutputModel";
 import { JsonObject, JsonProperty } from "json2typescript";
 import { DateConverter } from "../utils/dateConverter";
 
@@ -430,4 +431,10 @@ import { DateConverter } from "../utils/dateConverter";
      */
    @JsonProperty("customClearanceFees", [CustomClearanceFeeModel], true)
    customClearanceFees?: CustomClearanceFeeModel[] | undefined = undefined;
+    /**
+     * @type {TaxReconciliationOutputModel}
+     * @memberof TransactionModel
+     */
+   @JsonProperty("taxReconciliation", TaxReconciliationOutputModel, true)
+   taxReconciliation?: TaxReconciliationOutputModel | undefined = undefined;
  }

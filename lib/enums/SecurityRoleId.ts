@@ -57,6 +57,7 @@ import { JsonConverter, JsonCustomConvert } from "json2typescript";
         AvaTaxOnlyCompanyAdmin = 34,
         AvaTaxOnlyCompanyUser = 35,
         AvaTaxOnlyUserAdmin = 36,
+        CustomRole = 38,
 }
 
 @JsonConverter

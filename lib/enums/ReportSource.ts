@@ -29,6 +29,7 @@ import { JsonConverter, JsonCustomConvert } from "json2typescript";
         DOCUMENTLINEDETAILALLTAXES = 6,
         DOCUMENTSUMMARY = 7,
         DOCUMENT = 8,
+        SVREXPORT = 9,
 }
 
 @JsonConverter

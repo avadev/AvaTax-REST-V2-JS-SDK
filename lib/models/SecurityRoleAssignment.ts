@@ -28,8 +28,8 @@ import { DateConverter } from "../utils/dateConverter";
      * @type {string}
      * @memberof SecurityRoleAssignment
      */
-   @JsonProperty("userRoleMatrixId", String)
-   userRoleMatrixId: string = undefined;
+   @JsonProperty("userRoleMatrixId", String, true)
+   userRoleMatrixId?: string | undefined = undefined;
     /**
      * @type {string}
      * @memberof SecurityRoleAssignment

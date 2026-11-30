@@ -18,28 +18,23 @@ import { JsonObject, JsonProperty } from "json2typescript";
 import { DateConverter } from "../utils/dateConverter";
 
 /**
- * Represents a permission within a permission category response (matches OpenAPI spec)
+ * Identifies a purchase order number to remove from a certificate.
+Provide id or poNumber. When id is present, it is used.
  * @export
- * @class PermissionCategoryPermissionDto
+ * @class DeletePoNumberModel
  */
- @JsonObject("PermissionCategoryPermissionDto")
- export class PermissionCategoryPermissionDto {
+ @JsonObject("DeletePoNumberModel")
+ export class DeletePoNumberModel {
+    /**
+     * @type {number}
+     * @memberof DeletePoNumberModel
+     */
+   @JsonProperty("id", Number, true)
+   id?: number | undefined = undefined;
     /**
      * @type {string}
-     * @memberof PermissionCategoryPermissionDto
+     * @memberof DeletePoNumberModel
      */
-   @JsonProperty("permissionId", String)
-   permissionId: string = undefined;
-    /**
-     * @type {string}
-     * @memberof PermissionCategoryPermissionDto
-     */
-   @JsonProperty("name", String, true)
-   name?: string | undefined = undefined;
-    /**
-     * @type {string}
-     * @memberof PermissionCategoryPermissionDto
-     */
-   @JsonProperty("description", String, true)
-   description?: string | undefined = undefined;
+   @JsonProperty("poNumber", String, true)
+   poNumber?: string | undefined = undefined;
  }

@@ -14,40 +14,32 @@
  */
 
 import * as Enums from '../enums/index';
-import { PermissionCategoryPermissionDto } from "./PermissionCategoryPermissionDto";
 import { JsonObject, JsonProperty } from "json2typescript";
 import { DateConverter } from "../utils/dateConverter";
 
 /**
- * Response DTO for Permission Category that includes associated permissions
-This is used for API responses that need the full permission category with its permissions
+ * Represents a permission within a permission category option response (matches OpenAPI spec)
  * @export
- * @class PermissionCategoryResponseDto
+ * @class PermissionCategoryOptionPermissionDto
  */
- @JsonObject("PermissionCategoryResponseDto")
- export class PermissionCategoryResponseDto {
+ @JsonObject("PermissionCategoryOptionPermissionDto")
+ export class PermissionCategoryOptionPermissionDto {
     /**
      * @type {string}
-     * @memberof PermissionCategoryResponseDto
+     * @memberof PermissionCategoryOptionPermissionDto
      */
-   @JsonProperty("permissionCategoryId", String, true)
-   permissionCategoryId?: string | undefined = undefined;
+   @JsonProperty("permissionId", String)
+   permissionId: string = undefined;
     /**
      * @type {string}
-     * @memberof PermissionCategoryResponseDto
+     * @memberof PermissionCategoryOptionPermissionDto
      */
    @JsonProperty("name", String, true)
    name?: string | undefined = undefined;
     /**
      * @type {string}
-     * @memberof PermissionCategoryResponseDto
+     * @memberof PermissionCategoryOptionPermissionDto
      */
    @JsonProperty("description", String, true)
    description?: string | undefined = undefined;
-    /**
-     * @type {PermissionCategoryPermissionDto[]}
-     * @memberof PermissionCategoryResponseDto
-     */
-   @JsonProperty("permissions", [PermissionCategoryPermissionDto], true)
-   permissions?: PermissionCategoryPermissionDto[] | undefined = undefined;
  }

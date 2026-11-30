@@ -109,6 +109,7 @@ export * from './ServiceMode';
 export * from './SeverityLevel';
 export * from './Sourcing';
 export * from './StackAggregationOption';
+export * from './TaxBasis';
 export * from './TaxDebugLevel';
 export * from './TaxDependencyLevelId';
 export * from './TaxNoticeFilingTypeId';
