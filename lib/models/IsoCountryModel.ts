@@ -14,6 +14,7 @@
  */
 
 import * as Enums from '../enums/index';
+import { CountryExchangeRateProviderModel } from "./CountryExchangeRateProviderModel";
 import { IsoLocalizedName } from "./IsoLocalizedName";
 import { JsonObject, JsonProperty } from "json2typescript";
 import { DateConverter } from "../utils/dateConverter";
@@ -43,6 +44,18 @@ import { DateConverter } from "../utils/dateConverter";
      */
    @JsonProperty("name", String, true)
    name?: string | undefined = undefined;
+    /**
+     * @type {string}
+     * @memberof IsoCountryModel
+     */
+   @JsonProperty("currencyCode", String, true)
+   currencyCode?: string | undefined = undefined;
+    /**
+     * @type {CountryExchangeRateProviderModel}
+     * @memberof IsoCountryModel
+     */
+   @JsonProperty("exchangeRateProvider", CountryExchangeRateProviderModel, true)
+   exchangeRateProvider?: CountryExchangeRateProviderModel | undefined = undefined;
     /**
      * @type {boolean}
      * @memberof IsoCountryModel

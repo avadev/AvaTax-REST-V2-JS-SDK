@@ -41,8 +41,14 @@ import { DateConverter } from "../utils/dateConverter";
      * @type {object}
      * @memberof PermissionCategoryOptionUpdateRequest
      */
-   @JsonProperty("metaData", Object, true)
-   metaData?: object | undefined = undefined;
+   @JsonProperty("metadata", Object, true)
+   metadata?: object | undefined = undefined;
+    /**
+     * @type {string}
+     * @memberof PermissionCategoryOptionUpdateRequest
+     */
+   @JsonProperty("description", String, true)
+   description?: string | undefined = undefined;
     /**
      * @type {PermissionCategoryOptionPermissionDto[]}
      * @memberof PermissionCategoryOptionUpdateRequest

@@ -17,13 +17,14 @@ import * as Enums from '../enums/index';
 import { CustomRuleValidationSummaryModel } from "./CustomRuleValidationSummaryModel";
 import { CustomRuleValidationMessageModel } from "./CustomRuleValidationMessageModel";
 import { CustomRuleValidationPlanStepModel } from "./CustomRuleValidationPlanStepModel";
+import { CustomRuleValidationNodeModel } from "./CustomRuleValidationNodeModel";
 import { CustomRuleGeneratedTaxRuleModel } from "./CustomRuleGeneratedTaxRuleModel";
 import { JsonObject, JsonProperty } from "json2typescript";
 import { DateConverter } from "../utils/dateConverter";
 
 /**
  * Represents the complete validation result for a custom rule, including a summary,
-individual messages, an execution plan, and affected tax rules.
+individual messages, an execution plan, node scheduling options, and affected tax rules.
  * @export
  * @class CustomRuleValidationResultModel
  */
@@ -47,6 +48,12 @@ individual messages, an execution plan, and affected tax rules.
      */
    @JsonProperty("executionPlan", [CustomRuleValidationPlanStepModel], true)
    executionPlan?: CustomRuleValidationPlanStepModel[] | undefined = undefined;
+    /**
+     * @type {CustomRuleValidationNodeModel[]}
+     * @memberof CustomRuleValidationResultModel
+     */
+   @JsonProperty("nodes", [CustomRuleValidationNodeModel], true)
+   nodes?: CustomRuleValidationNodeModel[] | undefined = undefined;
     /**
      * @type {CustomRuleGeneratedTaxRuleModel[]}
      * @memberof CustomRuleValidationResultModel

@@ -10,7 +10,7 @@
  * @author     Sachin Baijal <sachin.baijal@avalara.com>
  * @copyright  2004-2018 Avalara, Inc.
  * @license    https://www.apache.org/licenses/LICENSE-2.0
- * @version    26.11.1
+ * @version    26.12.1
  * @link       https://github.com/avadev/AvaTax-REST-V2-JS-SDK
  */
 
@@ -50,7 +50,7 @@ export default class AvaTaxClient {
   public auth: string;
   public customHttpAgent: https.Agent;
   public enableStrictTypeConversion: boolean;
-  private apiVersion: string = '26.11.1';
+  private apiVersion: string = '26.12.1';
   private logger: Logger;
   /**
    * Construct a new AvaTaxClient 
@@ -820,13 +820,38 @@ export default class AvaTaxClient {
   }
 
   /**
+   * Delete an AP config setting rule
+   * Deletes one AP config setting rule (one country and one tolerance type) with the specified ruleId that belongs to the company.
+   * Swagger Name: AvaTaxClient
+   *
+   * 
+     * @param {number} companyid The ID of the company that owns this AP config setting rule
+     * @param {number} ruleid The rule id of the AP config setting, as returned by GET or POST
+   * @return {Models.TaxProfileErrorResponseModel}
+   */
+  
+  deleteAPConfigSetting({ companyid, ruleid }: { companyid: number, ruleid: number }): Promise<Models.TaxProfileErrorResponseModel> {
+    var path = this.buildUrl({
+      url: `/api/v2/companies/${companyid}/apconfigsetting/${ruleid}`,
+      parameters: {}
+    });
+	 var strClientId =
+      this.appNM +
+      '; ' +
+      this.appVer +
+      '; JavascriptSdk; ' + this.apiVersion + '; ' +
+      this.machineNM;   
+    return this.restCall({ url: path, verb: 'delete', payload: null, clientId: strClientId }, Models.TaxProfileErrorResponseModel);
+  }
+
+  /**
    * Retrieve rule for this company
    * 
    * Swagger Name: AvaTaxClient
    *
    * 
      * @param {number} companyid The ID of the company that defined this rule
-     * @param {string} filter A filter statement to identify specific records to retrieve. For more information on filtering, see [Filtering in REST](http://developer.avalara.com/avatax/filtering-in-rest/).<br />*Not filterable:* meta, amount, amountToMarkForReview, ignoreThresholdWhenVCTZero, varianceForIgnore, varianceForAccrue, variancePercent, apConfigToleranceType, payAsBilledNoAccrual, payAsBilledAccrueUndercharge, shortPayItemsAccrueUndercharge, markForReviewUndercharge, rejectUndercharge, payAsBilledOvercharge, shortPayAvalaraCalculated, shortPayItemsAccrueOvercharge, markForReviewOvercharge, rejectOvercharge, isActive
+     * @param {string} filter A filter statement to identify specific records to retrieve. For more information on filtering, see [Filtering in REST](http://developer.avalara.com/avatax/filtering-in-rest/).<br />*Not filterable:* meta, amount, amountToMarkForReview, ignoreThresholdWhenVCTZero, varianceForIgnore, varianceForAccrue, variancePercent, apConfigToleranceType, taxVarianceThresholdType, payAsBilledNoAccrual, payAsBilledNoAccrualPercent, payAsBilledAccrueUndercharge, payAsBilledAccrueUnderchargePercent, shortPayItemsAccrueUndercharge, shortPayItemsAccrueUnderchargePercent, markForReviewUndercharge, markForReviewUnderchargePercent, rejectUndercharge, rejectUnderchargePercent, payAsBilledOvercharge, payAsBilledOverchargePercent, shortPayAvalaraCalculated, shortPayAvalaraCalculatedPercent, shortPayItemsAccrueOvercharge, shortPayItemsAccrueOverchargePercent, markForReviewOvercharge, markForReviewOverchargePercent, rejectOvercharge, rejectOverchargePercent, isActive, country, currencyCode
      * @param {string} include A comma separated list of additional data to retrieve.
      * @param {number} top If nonzero, return no more than this number of results. Used with `$skip` to provide pagination for large datasets. Unless otherwise specified, the maximum number of records that can be returned from an API call is 1,000 records.
      * @param {number} skip If nonzero, skip this number of results before returning data. Used with `$top` to provide pagination for large datasets.
@@ -860,7 +885,7 @@ export default class AvaTaxClient {
    * Swagger Name: AvaTaxClient
    *
    * 
-     * @param {string} filter A filter statement to identify specific records to retrieve. For more information on filtering, see [Filtering in REST](http://developer.avalara.com/avatax/filtering-in-rest/).<br />*Not filterable:* meta, amount, amountToMarkForReview, ignoreThresholdWhenVCTZero, varianceForIgnore, varianceForAccrue, variancePercent, apConfigToleranceType, payAsBilledNoAccrual, payAsBilledAccrueUndercharge, shortPayItemsAccrueUndercharge, markForReviewUndercharge, rejectUndercharge, payAsBilledOvercharge, shortPayAvalaraCalculated, shortPayItemsAccrueOvercharge, markForReviewOvercharge, rejectOvercharge, isActive
+     * @param {string} filter A filter statement to identify specific records to retrieve. For more information on filtering, see [Filtering in REST](http://developer.avalara.com/avatax/filtering-in-rest/).<br />*Not filterable:* meta, amount, amountToMarkForReview, ignoreThresholdWhenVCTZero, varianceForIgnore, varianceForAccrue, variancePercent, apConfigToleranceType, taxVarianceThresholdType, payAsBilledNoAccrual, payAsBilledNoAccrualPercent, payAsBilledAccrueUndercharge, payAsBilledAccrueUnderchargePercent, shortPayItemsAccrueUndercharge, shortPayItemsAccrueUnderchargePercent, markForReviewUndercharge, markForReviewUnderchargePercent, rejectUndercharge, rejectUnderchargePercent, payAsBilledOvercharge, payAsBilledOverchargePercent, shortPayAvalaraCalculated, shortPayAvalaraCalculatedPercent, shortPayItemsAccrueOvercharge, shortPayItemsAccrueOverchargePercent, markForReviewOvercharge, markForReviewOverchargePercent, rejectOvercharge, rejectOverchargePercent, isActive, country, currencyCode
      * @param {string} include A comma separated list of additional data to retrieve.
      * @param {number} top If nonzero, return no more than this number of results. Used with `$skip` to provide pagination for large datasets. Unless otherwise specified, the maximum number of records that can be returned from an API call is 1,000 records.
      * @param {number} skip If nonzero, skip this number of results before returning data. Used with `$top` to provide pagination for large datasets.
@@ -5627,7 +5652,7 @@ This endpoint is secured and requires appropriate subscription and permission le
      *  - Each criteria set has `matchTaxId` (unique identifier), `country`, `region`, `jurisdictionTypeId`, `jurisCode`, `taxTypeCode`, `taxSubType`, and `rateTypeCode`.
      * - Tax subtypes and rate types may be wildcard (`*` or `ALL`) for most rule types.
      * - Always use full names for `jurisdictionTypeId` (`Country`, `State`, `City`, `County`, `Special`) instead of their abbreviations.
-     *  - A wildcard jurisdiction code (`*` or `ALL`) applies the treatment to all jurisdictions of the given `jurisdictionTypeId`.
+     *  - A wildcard jurisdiction code (`*`) applies the treatment to all jurisdictions of the given `jurisdictionTypeId`.
      * - `TaxRule*` action nodes define how the tax is to be adjusted.
      *  - `TaxRuleProductTaxability`: sets an item's taxability and assigns its rate type, so it requires a specific (non-wildcard) `rateTypeCode`.
      *  - `TaxRuleRateOverride`: overrides Avalara's tax rate.
@@ -5664,7 +5689,8 @@ This endpoint is secured and requires appropriate subscription and permission le
      * Rule nodes are assigned execution steps based on their contents and surrounding nodes. For instance, nodes that follow tax
      * rule actions (`TaxRule*`) or require a calculated field (such as taxable amount) are executed after tax calculation instead
      * of before calculation. Not every node type may execute in every step. Place them accordingly to their `validSteps`.
-     * A rule will be rejected if an ordering cannot be resolved. Rules execute in the following stages:
+     * A rule will be rejected if an ordering cannot be resolved. The `nodes` list returned by `ValidateCustomRule` shows
+     * the steps each node may be scheduled in. Rules execute in the following stages:
      * - `OnRequest`: On the API request values, before document validation.
      * - `AfterAddressValidation`: After addresses have been geo-coded / validated once.
      * - `AfterSourcing`: After jurisdictions and tax types have been evaluated, but before tax calculation.
@@ -6150,7 +6176,7 @@ This endpoint is secured and requires appropriate subscription and permission le
      *  - Each criteria set has `matchTaxId` (unique identifier), `country`, `region`, `jurisdictionTypeId`, `jurisCode`, `taxTypeCode`, `taxSubType`, and `rateTypeCode`.
      * - Tax subtypes and rate types may be wildcard (`*` or `ALL`) for most rule types.
      * - Always use full names for `jurisdictionTypeId` (`Country`, `State`, `City`, `County`, `Special`) instead of their abbreviations.
-     *  - A wildcard jurisdiction code (`*` or `ALL`) applies the treatment to all jurisdictions of the given `jurisdictionTypeId`.
+     *  - A wildcard jurisdiction code (`*`) applies the treatment to all jurisdictions of the given `jurisdictionTypeId`.
      * - `TaxRule*` action nodes define how the tax is to be adjusted.
      *  - `TaxRuleProductTaxability`: sets an item's taxability and assigns its rate type, so it requires a specific (non-wildcard) `rateTypeCode`.
      *  - `TaxRuleRateOverride`: overrides Avalara's tax rate.
@@ -6187,7 +6213,8 @@ This endpoint is secured and requires appropriate subscription and permission le
      * Rule nodes are assigned execution steps based on their contents and surrounding nodes. For instance, nodes that follow tax
      * rule actions (`TaxRule*`) or require a calculated field (such as taxable amount) are executed after tax calculation instead
      * of before calculation. Not every node type may execute in every step. Place them accordingly to their `validSteps`.
-     * A rule will be rejected if an ordering cannot be resolved. Rules execute in the following stages:
+     * A rule will be rejected if an ordering cannot be resolved. The `nodes` list returned by `ValidateCustomRule` shows
+     * the steps each node may be scheduled in. Rules execute in the following stages:
      * - `OnRequest`: On the API request values, before document validation.
      * - `AfterAddressValidation`: After addresses have been geo-coded / validated once.
      * - `AfterSourcing`: After jurisdictions and tax types have been evaluated, but before tax calculation.
@@ -6250,6 +6277,10 @@ This endpoint is secured and requires appropriate subscription and permission le
      *  
      * Validation messages may reference a specific node in their `refersTo` field.
      * If this field is empty, the message is rule-wide.
+     *  
+     * The `nodes` list describes the scheduling options of each condition and action node, to help choose
+     * a node's `run` policy when the default is not suitable and diagnose scheduling constraints. Refer to
+     * the `CustomRuleValidationNodeModel` for more information.
    * Swagger Name: AvaTaxClient
    *
    * 
@@ -6907,6 +6938,11 @@ This endpoint is secured and requires appropriate subscription and permission le
   /**
    * List all ISO 3166 countries
    * Returns a list of ISO 3166 country codes based on the scope filter.
+     * Each country includes its current ISO 4217 reporting currency code when an active
+     * reporting-currency mapping exists. The currency does not require `$include` and
+     * may be omitted when no mapping exists. Use `$include=exchangeRateProvider` to
+     * include its assigned system-default exchange rate provider and frequency.
+     *  
      * This API is intended to be useful when presenting a dropdown box in your website to allow customers to select a country for
      * a shipping address.
      *  
@@ -6916,15 +6952,16 @@ This endpoint is secured and requires appropriate subscription and permission le
    * Swagger Name: AvaTaxClient
    *
    * 
-     * @param {string} filter A filter statement to identify specific records to retrieve. For more information on filtering, see [Filtering in REST](http://developer.avalara.com/avatax/filtering-in-rest/).<br />*Not filterable:* alpha3Code, isEuropeanUnion, localizedNames, addressesRequireRegion
+     * @param {string} filter A filter statement to identify specific records to retrieve. For more information on filtering, see [Filtering in REST](http://developer.avalara.com/avatax/filtering-in-rest/).<br />*Not filterable:* alpha3Code, currencyCode, exchangeRateProvider, isEuropeanUnion, localizedNames, addressesRequireRegion
      * @param {number} top If nonzero, return no more than this number of results. Used with `$skip` to provide pagination for large datasets. Unless otherwise specified, the maximum number of records that can be returned from an API call is 1,000 records.
      * @param {number} skip If nonzero, skip this number of results before returning data. Used with `$top` to provide pagination for large datasets.
      * @param {string} orderBy A comma separated list of sort statements in the format `(fieldname) [ASC|DESC]`, for example `id ASC`.
      * @param {Enums.ContentScope} scope Optional query parameter to filter by Custom or All countries (default: All) (See ContentScope::* for a list of allowable values)
+     * @param {string} include Use `exchangeRateProvider` to include the assigned system-default provider and frequency.
    * @return {FetchResult<Models.IsoCountryModel>}
    */
   
-  listCountries({ filter, top, skip, orderBy, scope }: { filter?: string, top?: number, skip?: number, orderBy?: string, scope?: Enums.ContentScope }): Promise<FetchResult<Models.IsoCountryModel>> {
+  listCountries({ filter, top, skip, orderBy, scope, include }: { filter?: string, top?: number, skip?: number, orderBy?: string, scope?: Enums.ContentScope, include?: string }): Promise<FetchResult<Models.IsoCountryModel>> {
     var path = this.buildUrl({
       url: `/api/v2/definitions/countries`,
       parameters: {
@@ -6932,7 +6969,8 @@ This endpoint is secured and requires appropriate subscription and permission le
         $top: top,
         $skip: skip,
         $orderBy: orderBy,
-        $scope: scope
+        $scope: scope,
+        $include: include
       }
     });
 	 var strClientId =
@@ -8418,35 +8456,6 @@ This endpoint is secured and requires appropriate subscription and permission le
       '; JavascriptSdk; ' + this.apiVersion + '; ' +
       this.machineNM;   
     return this.restCall({ url: path, verb: 'get', payload: null, clientId: strClientId }, createFetchResultClass(Models.ParameterUsageModel));
-  }
-
-  /**
-   * Retrieve the full list of Avalara-supported permissions
-   * Returns the full list of Avalara-supported permission types.
-     * This API is intended to be useful to identify the capabilities of a particular user logon.
-   * Swagger Name: AvaTaxClient
-   *
-   * 
-     * @param {number} top If nonzero, return no more than this number of results. Used with `$skip` to provide pagination for large datasets. Unless otherwise specified, the maximum number of records that can be returned from an API call is 1,000 records.
-     * @param {number} skip If nonzero, skip this number of results before returning data. Used with `$top` to provide pagination for large datasets.
-   * @return {FetchResult<String>}
-   */
-  
-  listPermissions({ top, skip }: { top?: number, skip?: number }): Promise<FetchResult<String>> {
-    var path = this.buildUrl({
-      url: `/api/v2/definitions/permissions`,
-      parameters: {
-        $top: top,
-        $skip: skip
-      }
-    });
-	 var strClientId =
-      this.appNM +
-      '; ' +
-      this.appVer +
-      '; JavascriptSdk; ' + this.apiVersion + '; ' +
-      this.machineNM;   
-    return this.restCall({ url: path, verb: 'get', payload: null, clientId: strClientId }, createFetchResultClass(String));
   }
 
   /**
@@ -11036,6 +11045,54 @@ This endpoint is secured and requires appropriate subscription and permission le
   }
 
   /**
+   * Bulk update items.
+   * Partially updates up to 1,000 existing items per call. The call is synchronous and supports partial success; each item is processed independently. It never creates items and never renames an item.
+     *  
+     * Each item is identified by `itemId` or `itemCode`; one of them is required, and callers may use either. Only these item fields can be updated: `description`, `taxCode` (or `taxCodeId`), `itemType`, `itemGroup`, `category`, `source` and `sourceEntityId`. At least one of them is required per item; an item with identity only (status only) is a failed row (`ValueRequiredError`). Omitted, null or empty fields are left unchanged, so a field cannot be cleared. Any other field in an item object (for example `classifications`, `parameters`, `customParameters`, `properties` or an unknown field) is ignored. Setting `taxCode` also keeps the Avalara-system classification of the item in step, as UpdateItem does. The tax code can be sent as `taxCode` or `taxCodeId`; when both are sent they must name the same tax code, or the item fails (`EntityNotFoundError`).
+     *  
+     * Items are looked up within `companyId` only. When both `itemId` and `itemCode` are sent the lookup is by `itemId` and `itemCode` must match the stored code. An item that resolves to the same item as an earlier entry in the request fails.
+     *  
+     * Recommendation status is never a body field. It is set only by the `isRecommendationSelected` and `isRecommendationRejected` query parameters, which apply to every item in the call; both true returns 400. Either flag needs a tax code in the item (`taxCode` or `taxCodeId`), as in UpdateItem; a tax code already stored on the item is not enough. Rejected needs the current status to be `RecommendationsAvailable`. A request for the status the item already has is a no-op success, with or without a tax code in the item: no status write and no failed row, and the other fields are still saved.
+     *  
+     * A failing item becomes a row in `failed[]`, the rest of the batch proceeds, and the call still returns 200. A failed row carries `itemId` and `itemCode` where known. Items that were updated or had nothing to change are successes and are not listed. Checks per item, in order: (1) `itemId` or `itemCode` present; (2) the item exists; (3) the item is not repeated earlier in the request; (4) at least one field to update besides `itemId` / `itemCode`; (5) field validation (lengths, tax code or tax code ID valid for the company, and the two matching when both are sent); (6) Rejected only: current status is `RecommendationsAvailable`; (7) with a flag set, the item carries `taxCode` or `taxCodeId`.
+     *  
+     * If the tax code changes and the status was `RecommendationsAvailable` with no flag set, the status becomes `RecommendationsUnverified`.
+     *  
+     * If the call returns 500 or times out, some items may already be saved. It is safe to send the same request again: unchanged values change nothing and a repeated status is a no-op.
+     *  
+     * No latency is guaranteed. Processing time grows with the number of items, so set the client timeout to match the batch size, and send smaller batches when in doubt.
+     * 
+     * ### Security Policies
+     * 
+     * * This API requires one of the following user roles: AccountAdmin, AccountOperator, AvaTaxOnlyAccountAdmin, AvaTaxOnlyCompanyAdmin, BatchServiceAdmin, CompanyAdmin, CSPTester, SSTAdmin, TechnicalSupportAdmin.
+   * Swagger Name: AvaTaxClient
+   *
+   * 
+     * @param {number} companyId The ID of the company that owns these items.
+     * @param {boolean} isRecommendationSelected If true, sets the recommendation status to `RecommendationsSelected` on every item. Needs `taxCode` or `taxCodeId` in the item; a tax code already stored on the item is not enough. A no-op for an item already in that status, which needs no tax code in the item. Cannot be combined with `isRecommendationRejected`.
+     * @param {boolean} isRecommendationRejected If true, sets the recommendation status to `RecommendationsRejected` on every item. Needs `taxCode` or `taxCodeId` in the item and current status `RecommendationsAvailable`; an item already `RecommendationsRejected` is a no-op, which needs no tax code in the item. Cannot be combined with `isRecommendationSelected`.
+     * @param {Models.ItemBulkUpdateInputModel} model The items to update.
+   * @return {Models.ItemBulkUpdateOutputModel}
+   */
+  
+  bulkUpdateItems({ companyId, isRecommendationSelected, isRecommendationRejected, model }: { companyId: number, isRecommendationSelected?: boolean, isRecommendationRejected?: boolean, model?: Models.ItemBulkUpdateInputModel }): Promise<Models.ItemBulkUpdateOutputModel> {
+    var path = this.buildUrl({
+      url: `/api/v2/companies/${companyId}/items`,
+      parameters: {
+        isRecommendationSelected: isRecommendationSelected,
+        isRecommendationRejected: isRecommendationRejected
+      }
+    });
+	 var strClientId =
+      this.appNM +
+      '; ' +
+      this.appVer +
+      '; JavascriptSdk; ' + this.apiVersion + '; ' +
+      this.machineNM;   
+    return this.restCall({ url: path, verb: 'patch', payload: model, clientId: strClientId }, Models.ItemBulkUpdateOutputModel);
+  }
+
+  /**
    * Bulk upload items from a product catalog
    * Create/Update one or more item objects attached to this company.
      *  
@@ -11063,15 +11120,17 @@ This endpoint is secured and requires appropriate subscription and permission le
      * @param {number} companyId The ID of the company that owns this items.
      * @param {string} x_Avalara_Batch_Id Optional. The `X-Avalara-Batch-Id` header (for example: `batchv2-98421`). Ties chunks of one source file together; consumed by downstream services.
      * @param {string} x_Avalara_Is_Last_Chunk Optional. The `X-Avalara-Is-Last-Chunk` header. Accepts the string values `true` or `false`. Marks the final chunk of a file; consumed by downstream services.
-     * @param {string} x_Avalara_Tax_Mode Optional. The `X-Avalara-Tax-Mode` header (for example: `HIGH`). Governs downstream ICP tax code classification; consumed by downstream services.
+     * @param {Enums.ThinkingMode} thinkingMode Controls how thorough the tax code recommendation is. `low` is the fastest. `medium` is slower and more thorough. `high` is the slowest and most thorough. An unrecognized value returns 400 Bad Request. Defaults to `low`. (See ThinkingMode::* for a list of allowable values)
      * @param {Models.ItemBulkUploadInputModel} model The items you wish to upload.
    * @return {Models.ItemBulkUploadOutputModel}
    */
   
-  bulkUploadItems({ companyId, x_Avalara_Batch_Id, x_Avalara_Is_Last_Chunk, x_Avalara_Tax_Mode, model }: { companyId: number, x_Avalara_Batch_Id?: string, x_Avalara_Is_Last_Chunk?: string, x_Avalara_Tax_Mode?: string, model: Models.ItemBulkUploadInputModel }): Promise<Models.ItemBulkUploadOutputModel> {
+  bulkUploadItems({ companyId, x_Avalara_Batch_Id, x_Avalara_Is_Last_Chunk, thinkingMode, model }: { companyId: number, x_Avalara_Batch_Id?: string, x_Avalara_Is_Last_Chunk?: string, thinkingMode?: Enums.ThinkingMode, model: Models.ItemBulkUploadInputModel }): Promise<Models.ItemBulkUploadOutputModel> {
     var path = this.buildUrl({
       url: `/api/v2/companies/${companyId}/items/upload`,
-      parameters: {}
+      parameters: {
+        thinkingMode: thinkingMode
+      }
     });
 	 var strClientId =
       this.appNM +
@@ -11085,9 +11144,6 @@ This endpoint is secured and requires appropriate subscription and permission le
    }
    if ( x_Avalara_Is_Last_Chunk) {
      headerValues.set("x-Avalara-Is-Last-Chunk", x_Avalara_Is_Last_Chunk);
-   }
-   if ( x_Avalara_Tax_Mode) {
-     headerValues.set("x-Avalara-Tax-Mode", x_Avalara_Tax_Mode);
    }
     return this.restCall({ url: path, verb: 'post', payload: model, clientId: strClientId, mapHeader: headerValues }, Models.ItemBulkUploadOutputModel);
   }
@@ -11261,16 +11317,17 @@ This endpoint is secured and requires appropriate subscription and permission le
    * 
      * @param {number} companyId The ID of the company that owns this item.
      * @param {boolean} processRecommendationsSynchronously If true then Indix api will be called synchronously to get tax code recommendations.
-     * @param {string} x_Avalara_Tax_Mode Optional. The `X-Avalara-Tax-Mode` header (for example: `HIGH`). Governs downstream ICP tax code classification; consumed by downstream services.
+     * @param {Enums.ThinkingMode} thinkingMode Controls how thorough the tax code recommendation is. `low` is the fastest. `medium` is slower and more thorough. `high` is the slowest and most thorough. An unrecognized value returns 400 Bad Request. Defaults to `low`. (See ThinkingMode::* for a list of allowable values)
      * @param {Models.ItemModel[]} model The item you wish to create.
    * @return {Models.ItemModel[]}
    */
   
-  createItems({ companyId, processRecommendationsSynchronously, x_Avalara_Tax_Mode, model }: { companyId: number, processRecommendationsSynchronously?: boolean, x_Avalara_Tax_Mode?: string, model: Models.ItemModel[] }): Promise<Array<Models.ItemModel>> {
+  createItems({ companyId, processRecommendationsSynchronously, thinkingMode, model }: { companyId: number, processRecommendationsSynchronously?: boolean, thinkingMode?: Enums.ThinkingMode, model: Models.ItemModel[] }): Promise<Array<Models.ItemModel>> {
     var path = this.buildUrl({
       url: `/api/v2/companies/${companyId}/items`,
       parameters: {
-        processRecommendationsSynchronously: processRecommendationsSynchronously
+        processRecommendationsSynchronously: processRecommendationsSynchronously,
+        thinkingMode: thinkingMode
       }
     });
 	 var strClientId =
@@ -11279,11 +11336,7 @@ This endpoint is secured and requires appropriate subscription and permission le
       this.appVer +
       '; JavascriptSdk; ' + this.apiVersion + '; ' +
       this.machineNM;   
-   var headerValues = new Map();
-   if ( x_Avalara_Tax_Mode) {
-     headerValues.set("x-Avalara-Tax-Mode", x_Avalara_Tax_Mode);
-   }
-    return this.restCall({ url: path, verb: 'post', payload: model, clientId: strClientId, mapHeader: headerValues }, Array<Models.ItemModel>);
+    return this.restCall({ url: path, verb: 'post', payload: model, clientId: strClientId }, Array<Models.ItemModel>);
   }
 
   /**
@@ -11324,9 +11377,6 @@ This endpoint is secured and requires appropriate subscription and permission le
      * The batch is processed asynchronously; check its status with the GetBatchTaxCodeRecommendations endpoint.
      * Recommendations (and data quality) are returned from that endpoint, not from this response.
      *  
-     * The `thinkingMode` query parameter applies to the whole batch and is fixed at batch-creation time.
-     * A batch created with `thinkingMode=high` can contain only one item.
-     *  
      * The `X-Avalara-Client` header is required for this API; a missing header returns 400 Bad Request.
      *  
      * The maximum number of items that can be created in a single call is 2,000 (This limit is subject to change).
@@ -11340,17 +11390,14 @@ This endpoint is secured and requires appropriate subscription and permission le
    *
    * 
      * @param {number} companyId The ID of the company to get tax code recommendations for.
-     * @param {string} thinkingMode Controls how thorough the tax code recommendation is. `low` is the fastest. `medium` is slower and more thorough. `high` is the slowest and most thorough, can take up to 36 seconds, and accepts only one item per request (more than one returns 400 Bad Request). An unrecognized value returns 400 Bad Request.
      * @param {Models.ItemTaxcodeRecommendationBatchesInputModel[]} model Array of items to process (maximum 2,000).
    * @return {Models.TaxcodeBatchOutputModel[]}
    */
   
-  createTaxcodeBatch({ companyId, thinkingMode, model }: { companyId: number, thinkingMode?: string, model: Models.ItemTaxcodeRecommendationBatchesInputModel[] }): Promise<Array<Models.TaxcodeBatchOutputModel>> {
+  createTaxcodeBatch({ companyId, model }: { companyId: number, model: Models.ItemTaxcodeRecommendationBatchesInputModel[] }): Promise<Array<Models.TaxcodeBatchOutputModel>> {
     var path = this.buildUrl({
       url: `/api/v2/companies/${companyId}/taxcode-recommendations/batches`,
-      parameters: {
-        thinkingMode: thinkingMode
-      }
+      parameters: {}
     });
 	 var strClientId =
       this.appNM +
@@ -12248,8 +12295,6 @@ This endpoint is secured and requires appropriate subscription and permission le
      * For callers that identify themselves via X-Avalara-Client: AVATAXUI, each item in the request must include itemId (the primary key of an existing item within this company); the recommendation is persisted against that item. For every other caller, itemId is optional and ignored — no data is stored and behavior is unchanged from before.
      *  
      * The maximum number of items that can be processed in a single call is 50 (This limit is subject to change).
-     *  
-     * The recommendation depth is controlled by the `thinkingMode` query parameter. Response time grows with the mode and the number of items; a request that does not complete in time returns 504 Gateway Timeout. The timeout is 20 seconds, or 36 seconds for callers that identify themselves as AVATAXUI. If a request with several items times out, retry with fewer items. If a request with `thinkingMode=high` times out, it is already limited to one item, so use CreateTaxcodeBatch instead. Data quality (`dqLabel` / `dqIssues`) is returned for any mode whenever downstream services report it for the item.
      * 
      * ### Security Policies
      * 
@@ -12258,17 +12303,14 @@ This endpoint is secured and requires appropriate subscription and permission le
    *
    * 
      * @param {number} companyId The ID of the company to get tax code recommendations for.
-     * @param {string} thinkingMode Controls how thorough the tax code recommendation is. `low` is the fastest. `medium` is slower and more thorough. `high` is the slowest and most thorough, can take up to 36 seconds, and accepts only one item per request (more than one returns 400 Bad Request). An unrecognized value returns 400 Bad Request.
      * @param {Models.ItemTaxcodeRecommendationBatchesInputModel[]} model Array of items for which to get tax code recommendations (maximum 50).
    * @return {Models.ItemTaxcodeRecommendationBatchesOutputModel[]}
    */
   
-  getSyncTaxCodeRecommendations({ companyId, thinkingMode, model }: { companyId: number, thinkingMode?: string, model: Models.ItemTaxcodeRecommendationBatchesInputModel[] }): Promise<Array<Models.ItemTaxcodeRecommendationBatchesOutputModel>> {
+  getSyncTaxCodeRecommendations({ companyId, model }: { companyId: number, model: Models.ItemTaxcodeRecommendationBatchesInputModel[] }): Promise<Array<Models.ItemTaxcodeRecommendationBatchesOutputModel>> {
     var path = this.buildUrl({
       url: `/api/v2/companies/${companyId}/$taxcode-recommendations`,
-      parameters: {
-        thinkingMode: thinkingMode
-      }
+      parameters: {}
     });
 	 var strClientId =
       this.appNM +
@@ -16555,6 +16597,7 @@ This endpoint is secured and requires appropriate subscription and permission le
      * The following `reportType` values are supported:
      * * `audit` - Exports audit records for configuration changes. Requires `reportSubType` to specify the table name.
      * * `audittransactionlogs` - Exports transaction audit logs.
+     * * `auditbatchtransactionlogs` - Exports batch creation audit logs, including the user who created each batch.
      *  
      * When `reportType` is `audit`, the `reportSubType` field supports the following valid table names:
      * `NEXUS`, `USER`, `COMPANY`, `ACCOUNT`, `COMPANYLOCATION`, `ACCOUNTSETTING`, `COMPANYLOCATIONSETTING`,

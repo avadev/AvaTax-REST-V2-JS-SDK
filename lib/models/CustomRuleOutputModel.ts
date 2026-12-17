@@ -91,6 +91,12 @@ modify transaction fields and addresses, allocate or split line items, update lo
      * @type {number}
      * @memberof CustomRuleOutputModel
      */
+   @JsonProperty("ruleGroupId", Number, true)
+   ruleGroupId?: number | undefined = undefined;
+    /**
+     * @type {number}
+     * @memberof CustomRuleOutputModel
+     */
    @JsonProperty("version", Number, true)
    version?: number | undefined = undefined;
     /**

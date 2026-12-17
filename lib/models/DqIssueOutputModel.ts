@@ -20,19 +20,19 @@ import { DateConverter } from "../utils/dateConverter";
 /**
  * Represents a single data quality issue detected for an item during tax code recommendation.
  * @export
- * @class DataQualityIssueModel
+ * @class DqIssueOutputModel
  */
- @JsonObject("DataQualityIssueModel")
- export class DataQualityIssueModel {
+ @JsonObject("DqIssueOutputModel")
+ export class DqIssueOutputModel {
     /**
      * @type {string}
-     * @memberof DataQualityIssueModel
+     * @memberof DqIssueOutputModel
      */
    @JsonProperty("code", String, true)
    code?: string | undefined = undefined;
     /**
      * @type {string}
-     * @memberof DataQualityIssueModel
+     * @memberof DqIssueOutputModel
      */
    @JsonProperty("description", String, true)
    description?: string | undefined = undefined;
