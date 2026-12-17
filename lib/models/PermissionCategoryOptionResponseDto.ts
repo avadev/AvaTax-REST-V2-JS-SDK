@@ -48,8 +48,14 @@ This is used for API responses that need the full permission category option wit
      * @type {object}
      * @memberof PermissionCategoryOptionResponseDto
      */
-   @JsonProperty("metaData", Object, true)
-   metaData?: object | undefined = undefined;
+   @JsonProperty("metadata", Object, true)
+   metadata?: object | undefined = undefined;
+    /**
+     * @type {string}
+     * @memberof PermissionCategoryOptionResponseDto
+     */
+   @JsonProperty("description", String, true)
+   description?: string | undefined = undefined;
     /**
      * @type {PermissionCategoryOptionPermissionDto[]}
      * @memberof PermissionCategoryOptionResponseDto

@@ -67,11 +67,23 @@ import { DateConverter } from "../utils/dateConverter";
    @JsonProperty("apConfigToleranceType", Enums.ApConfigToleranceTypeConverter, true)
    apConfigToleranceType?: Enums.ApConfigToleranceType | undefined = undefined;
     /**
+     * @type {Enums.TaxVarianceThresholdType}
+     * @memberof APConfigSettingRequestModel
+     */
+   @JsonProperty("taxVarianceThresholdType", Enums.TaxVarianceThresholdTypeConverter, true)
+   taxVarianceThresholdType?: Enums.TaxVarianceThresholdType | undefined = undefined;
+    /**
      * @type {number}
      * @memberof APConfigSettingRequestModel
      */
    @JsonProperty("payAsBilledNoAccrual", Number, true)
    payAsBilledNoAccrual?: number | undefined = undefined;
+    /**
+     * @type {number}
+     * @memberof APConfigSettingRequestModel
+     */
+   @JsonProperty("payAsBilledNoAccrualPercent", Number, true)
+   payAsBilledNoAccrualPercent?: number | undefined = undefined;
     /**
      * @type {number}
      * @memberof APConfigSettingRequestModel
@@ -82,8 +94,20 @@ import { DateConverter } from "../utils/dateConverter";
      * @type {number}
      * @memberof APConfigSettingRequestModel
      */
+   @JsonProperty("payAsBilledAccrueUnderchargePercent", Number, true)
+   payAsBilledAccrueUnderchargePercent?: number | undefined = undefined;
+    /**
+     * @type {number}
+     * @memberof APConfigSettingRequestModel
+     */
    @JsonProperty("shortPayItemsAccrueUndercharge", Number, true)
    shortPayItemsAccrueUndercharge?: number | undefined = undefined;
+    /**
+     * @type {number}
+     * @memberof APConfigSettingRequestModel
+     */
+   @JsonProperty("shortPayItemsAccrueUnderchargePercent", Number, true)
+   shortPayItemsAccrueUnderchargePercent?: number | undefined = undefined;
     /**
      * @type {number}
      * @memberof APConfigSettingRequestModel
@@ -94,8 +118,20 @@ import { DateConverter } from "../utils/dateConverter";
      * @type {number}
      * @memberof APConfigSettingRequestModel
      */
+   @JsonProperty("markForReviewUnderchargePercent", Number, true)
+   markForReviewUnderchargePercent?: number | undefined = undefined;
+    /**
+     * @type {number}
+     * @memberof APConfigSettingRequestModel
+     */
    @JsonProperty("rejectUndercharge", Number, true)
    rejectUndercharge?: number | undefined = undefined;
+    /**
+     * @type {number}
+     * @memberof APConfigSettingRequestModel
+     */
+   @JsonProperty("rejectUnderchargePercent", Number, true)
+   rejectUnderchargePercent?: number | undefined = undefined;
     /**
      * @type {number}
      * @memberof APConfigSettingRequestModel
@@ -106,8 +142,20 @@ import { DateConverter } from "../utils/dateConverter";
      * @type {number}
      * @memberof APConfigSettingRequestModel
      */
+   @JsonProperty("payAsBilledOverchargePercent", Number, true)
+   payAsBilledOverchargePercent?: number | undefined = undefined;
+    /**
+     * @type {number}
+     * @memberof APConfigSettingRequestModel
+     */
    @JsonProperty("shortPayAvalaraCalculated", Number, true)
    shortPayAvalaraCalculated?: number | undefined = undefined;
+    /**
+     * @type {number}
+     * @memberof APConfigSettingRequestModel
+     */
+   @JsonProperty("shortPayAvalaraCalculatedPercent", Number, true)
+   shortPayAvalaraCalculatedPercent?: number | undefined = undefined;
     /**
      * @type {number}
      * @memberof APConfigSettingRequestModel
@@ -118,8 +166,20 @@ import { DateConverter } from "../utils/dateConverter";
      * @type {number}
      * @memberof APConfigSettingRequestModel
      */
+   @JsonProperty("shortPayItemsAccrueOverchargePercent", Number, true)
+   shortPayItemsAccrueOverchargePercent?: number | undefined = undefined;
+    /**
+     * @type {number}
+     * @memberof APConfigSettingRequestModel
+     */
    @JsonProperty("markForReviewOvercharge", Number, true)
    markForReviewOvercharge?: number | undefined = undefined;
+    /**
+     * @type {number}
+     * @memberof APConfigSettingRequestModel
+     */
+   @JsonProperty("markForReviewOverchargePercent", Number, true)
+   markForReviewOverchargePercent?: number | undefined = undefined;
     /**
      * @type {number}
      * @memberof APConfigSettingRequestModel
@@ -127,9 +187,27 @@ import { DateConverter } from "../utils/dateConverter";
    @JsonProperty("rejectOvercharge", Number, true)
    rejectOvercharge?: number | undefined = undefined;
     /**
+     * @type {number}
+     * @memberof APConfigSettingRequestModel
+     */
+   @JsonProperty("rejectOverchargePercent", Number, true)
+   rejectOverchargePercent?: number | undefined = undefined;
+    /**
      * @type {boolean}
      * @memberof APConfigSettingRequestModel
      */
    @JsonProperty("isActive", Boolean, true)
    isActive?: boolean | undefined = undefined;
+    /**
+     * @type {string}
+     * @memberof APConfigSettingRequestModel
+     */
+   @JsonProperty("country", String, true)
+   country?: string | undefined = undefined;
+    /**
+     * @type {string}
+     * @memberof APConfigSettingRequestModel
+     */
+   @JsonProperty("currencyCode", String, true)
+   currencyCode?: string | undefined = undefined;
  }

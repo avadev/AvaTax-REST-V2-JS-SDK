@@ -87,6 +87,12 @@ import { DateConverter } from "../utils/dateConverter";
    @JsonProperty("exemptReasonId", Number, true)
    exemptReasonId?: number | undefined = undefined;
     /**
+     * @type {string}
+     * @memberof TransactionLineDetailModel
+     */
+   @JsonProperty("exemptionReasonUsed", String, true)
+   exemptionReasonUsed?: string | undefined = undefined;
+    /**
      * @type {number}
      * @memberof TransactionLineDetailModel
      */
@@ -390,6 +396,12 @@ import { DateConverter } from "../utils/dateConverter";
      * @type {number}
      * @memberof TransactionLineDetailModel
      */
+   @JsonProperty("reportingLineDiscount", Number, true)
+   reportingLineDiscount?: number | undefined = undefined;
+    /**
+     * @type {number}
+     * @memberof TransactionLineDetailModel
+     */
    @JsonProperty("reportingRecoverableAmount", Number, true)
    reportingRecoverableAmount?: number | undefined = undefined;
     /**
@@ -422,6 +434,12 @@ import { DateConverter } from "../utils/dateConverter";
      */
    @JsonProperty("exchangeRateProvider", String, true)
    exchangeRateProvider?: string | undefined = undefined;
+    /**
+     * @type {boolean}
+     * @memberof TransactionLineDetailModel
+     */
+   @JsonProperty("isTaxHolidayApplied", Boolean, true)
+   isTaxHolidayApplied?: boolean | undefined = undefined;
     /**
      * @type {TransactionLineDetailUserDefinedFieldModel[]}
      * @memberof TransactionLineDetailModel

@@ -51,6 +51,12 @@ This matches CustomSecurityRoleDetailedResponse from OpenAPI spec
    @JsonProperty("accountId", String, true)
    accountId?: string | undefined = undefined;
     /**
+     * @type {string[]}
+     * @memberof CustomSecurityRoleDetailedResponseDto
+     */
+   @JsonProperty("permissionCategoryOptionIds", [String], true)
+   permissionCategoryOptionIds?: string[] | undefined = undefined;
+    /**
      * @type {CustomSecurityRolePermissionDto[]}
      * @memberof CustomSecurityRoleDetailedResponseDto
      */

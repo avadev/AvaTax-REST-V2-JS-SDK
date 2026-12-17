@@ -29,6 +29,12 @@ import { DateConverter } from "../utils/dateConverter";
      * @type {string}
      * @memberof PermissionCategoryOptionCreateRequest
      */
+   @JsonProperty("permissionCategoryOptionId", String)
+   permissionCategoryOptionId: string = undefined;
+    /**
+     * @type {string}
+     * @memberof PermissionCategoryOptionCreateRequest
+     */
    @JsonProperty("categoryName", String)
    categoryName: string = undefined;
     /**
@@ -41,8 +47,14 @@ import { DateConverter } from "../utils/dateConverter";
      * @type {object}
      * @memberof PermissionCategoryOptionCreateRequest
      */
-   @JsonProperty("metaData", Object, true)
-   metaData?: object | undefined = undefined;
+   @JsonProperty("metadata", Object, true)
+   metadata?: object | undefined = undefined;
+    /**
+     * @type {string}
+     * @memberof PermissionCategoryOptionCreateRequest
+     */
+   @JsonProperty("description", String)
+   description: string = undefined;
     /**
      * @type {PermissionCategoryOptionPermissionDto[]}
      * @memberof PermissionCategoryOptionCreateRequest

@@ -38,6 +38,12 @@ import { DateConverter } from "../utils/dateConverter";
    @JsonProperty("description", String, true)
    description?: string | undefined = undefined;
     /**
+     * @type {string[]}
+     * @memberof CustomSecurityRoleUpdateRequestModel
+     */
+   @JsonProperty("permissionCategoryOptionIds", [String], true)
+   permissionCategoryOptionIds?: string[] | undefined = undefined;
+    /**
      * @type {CustomSecurityRolePermissionModel[]}
      * @memberof CustomSecurityRoleUpdateRequestModel
      */

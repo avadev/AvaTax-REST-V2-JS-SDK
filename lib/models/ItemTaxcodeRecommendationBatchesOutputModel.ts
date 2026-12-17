@@ -14,7 +14,7 @@
  */
 
 import * as Enums from '../enums/index';
-import { DataQualityIssueModel } from "./DataQualityIssueModel";
+import { DqIssueOutputModel } from "./DqIssueOutputModel";
 import { ItemTaxcodeRecommendationBaseBatchOutputModel } from "./ItemTaxcodeRecommendationBaseBatchOutputModel";
 import { JsonObject, JsonProperty } from "json2typescript";
 import { DateConverter } from "../utils/dateConverter";
@@ -69,11 +69,11 @@ import { DateConverter } from "../utils/dateConverter";
    @JsonProperty("dqLabel", String, true)
    dqLabel?: string | undefined = undefined;
     /**
-     * @type {DataQualityIssueModel[]}
+     * @type {DqIssueOutputModel[]}
      * @memberof ItemTaxcodeRecommendationBatchesOutputModel
      */
-   @JsonProperty("dqIssues", [DataQualityIssueModel], true)
-   dqIssues?: DataQualityIssueModel[] | undefined = undefined;
+   @JsonProperty("dqIssues", [DqIssueOutputModel], true)
+   dqIssues?: DqIssueOutputModel[] | undefined = undefined;
     /**
      * @type {Date}
      * @memberof ItemTaxcodeRecommendationBatchesOutputModel

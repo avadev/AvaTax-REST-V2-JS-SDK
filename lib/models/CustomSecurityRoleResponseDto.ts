@@ -51,6 +51,12 @@ This is used for API responses that need the full custom security role with its 
    @JsonProperty("description", String, true)
    description?: string | undefined = undefined;
     /**
+     * @type {string[]}
+     * @memberof CustomSecurityRoleResponseDto
+     */
+   @JsonProperty("permissionCategoryOptionIds", [String], true)
+   permissionCategoryOptionIds?: string[] | undefined = undefined;
+    /**
      * @type {CustomSecurityRolePermissionDto[]}
      * @memberof CustomSecurityRoleResponseDto
      */

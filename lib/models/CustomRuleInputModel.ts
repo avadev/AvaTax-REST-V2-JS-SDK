@@ -81,4 +81,10 @@ modify transaction fields and addresses, allocate or split line items, update lo
      */
    @JsonProperty("isDraft", Boolean, true)
    isDraft?: boolean | undefined = undefined;
+    /**
+     * @type {number}
+     * @memberof CustomRuleInputModel
+     */
+   @JsonProperty("ruleGroupId", Number, true)
+   ruleGroupId?: number | undefined = undefined;
  }
